@@ -1,0 +1,131 @@
+<!--
+ * totals.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+$order = $block->getOrder();
+$orderErpNumber = null;
+$shimsOrderDetails = [];
+if ($order) {
+    $orderErpNumber = $order->getErpOrderNumber();
+    $shimsOrderDetails = $block->getOrderDetail($orderErpNumber);
+}
+if (!$orderErpNumber) {
+    ?>
+    <table class="data-table admin__table-secondary order-subtotal-table">
+        <?php // Start PHP code block $_totals = $block->getTotals('footer') ?>
+        <?php // Start PHP code block if ($_totals) : ?>
+            <tfoot>
+            <?php // Start PHP code block foreach ($block->getTotals('footer') as $_code => $_total) : ?>
+                <?php // Start PHP code block if ($_total->getBlockName()) : ?>
+                    <?= // Output PHP variable $block->getChildHtml($_total->getBlockName(), false) ?>
+                <?php // Start PHP code block else : ?>
+                    <tr class="col-<?= // Output PHP variable $block->escapeHtmlAttr($_code) ?>">
+                        <td <?= // Output PHP variable 
+                        $block->getLabelProperties() ?> class="label">
+                            <strong><?= // Output PHP variable $block->escapeHtml($_total->getLabel()) ?></strong>
+                        </td>
+                        <td <?= // Output PHP variable 
+                        $block->getValueProperties() ?>>
+                            <strong><?= // Output PHP variable 
+                                $block->formatValue($_total) ?></strong>
+                        </td>
+                    </tr>
+                <?php // Start PHP code block endif; ?>
+            <?php // Start PHP code block endforeach; ?>
+            </tfoot>
+        <?php // Start PHP code block endif; ?>
+        <?php // Start PHP code block $_totals = $block->getTotals('') ?>
+        <?php // Start PHP code block if ($_totals) : ?>
+            <tbody>
+            <?php // Start PHP code block foreach ($_totals as $_code => $_total) : ?>
+                <?php // Start PHP code block if ($_total->getBlockName()) : ?>
+                    <?= // Output PHP variable $block->getChildHtml($_total->getBlockName(), false) ?>
+                <?php // Start PHP code block else : ?>
+                    <tr class="col-<?= // Output PHP variable $block->escapeHtmlAttr($_code) ?>">
+                        <td <?= // Output PHP variable 
+                        $block->getLabelProperties() ?> class="label">
+                            <?php // Start PHP code block if ($_total->getStrong()) : ?>
+                                <strong><?= // Output PHP variable $block->escapeHtml($_total->getLabel()) ?></strong>
+                            <?php // Start PHP code block else : ?>
+                                <?= // Output PHP variable $block->escapeHtml($_total->getLabel()) ?>
+                            <?php // Start PHP code block endif ?>
+                        </td>
+                        <?php // Start PHP code block if ($_total->getStrong()) : ?>
+                            <td <?= // Output PHP variable 
+                            $block->getValueProperties() ?>>
+                                <strong><?= // Output PHP variable 
+                                    $block->formatValue($_total) ?></strong>
+                            </td>
+                        <?php // Start PHP code block else : ?>
+                            <td <?= // Output PHP variable 
+                            $block->getValueProperties() ?>>
+                                <span><?= // Output PHP variable 
+                                    $block->formatValue($_total) ?></span>
+                            </td>
+                        <?php // Start PHP code block endif; ?>
+                    </tr>
+                <?php // Start PHP code block endif; ?>
+            <?php // Start PHP code block endforeach; ?>
+            </tbody>
+        <?php // Start PHP code block endif; ?>
+    </table>
+<?php // Start PHP code block } else { ?>
+    <?php // Start PHP code block if (!empty($shimsOrderDetails)) { ?>
+        <table class="data-table admin__table-secondary order-subtotal-table">
+            <tbody>
+            <tr class="subtotal">
+                <th colspan="7" class="mark" scope="row"><?= // Output PHP variable $block->escapeHtml(__('Tax')) ?> </th>
+                <td class="amount" data-th="Subtotal">
+            <span class="price">
+                <?= // Output PHP variable $block->getFormattedPrice($block->escapeHtml($shimsOrderDetails['tax'])); ?>
+            </span>
+                </td>
+            </tr>
+            <tr class="shipping">
+                <th colspan="7" class="mark" scope="row"> <?= // Output PHP variable $block->escapeHtml(__('Shipping')) ?></th>
+                <td class="amount" data-th="Shipping">
+            <span class="price">
+                <?= // Output PHP variable $block->getFormattedPrice($block->escapeHtml($shimsOrderDetails['shipping'])); ?>
+            </span>
+                </td>
+            </tr>
+            <tr class="paidamount">
+                <th colspan="7" class="mark" scope="row"><?= // Output PHP variable $block->escapeHtml(__('Paid Deposit')) ?> </th>
+                <td class="amount" data-th="Paid Deposit">
+            <span class="price">
+                <?= // Output PHP variable $block->getFormattedPrice($block->escapeHtml($shimsOrderDetails['paidamount'])); ?>
+            </span>
+                </td>
+            </tr>
+            <tr class="paidamount">
+                <th colspan="7" class="mark" scope="row"><?= // Output PHP variable $block->escapeHtml(__('Remaining Amount')) ?>  </th>
+                <td class="amount" data-th="Remaining Amount">
+            <span class="price">
+                <?= // Output PHP variable $block->getFormattedPrice($block->escapeHtml($shimsOrderDetails['remainingamount'])); ?>
+            </span>
+                </td>
+            </tr>
+            <tr class="grand_total">
+                <th colspan="7" class="mark" scope="row">
+                    <strong><?= // Output PHP variable $block->escapeHtml(__('Grand Total')) ?> </strong>
+                </th>
+                <td class="amount" data-th="Grand Total">
+                    <strong>
+                <span
+                    class="price"><?= // Output PHP variable $block->getFormattedPrice($block->escapeHtml($shimsOrderDetails['ordertotal'])); ?>
+                </span></strong>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    <?php // Start PHP code block } else { ?>
+        <tr>
+            <?= // Output PHP variable __("No totals data returned from shims.") ?>
+        </tr>
+    <?php // Start PHP code block } ?>
+<?php // Start PHP code block } ?>

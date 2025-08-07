@@ -1,0 +1,20 @@
+<!--
+ * sales_order_history.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<page xmlns:xsi="http:
+    <body>
+        <referenceBlock name="sales.order.history">
+            <argument name="method" xsi:type="string">setTemplate">
+                <argument name="template" xsi:type="string">DS_OrderManagement::order/history.phtml</argument>
+            </action>
+            <block class="Magento\Framework\View\Element\Template" name="view_order_modal" template="WeSupply_Toolbox::embedded/orders/view_order_modal.phtml"/>
+        </referenceBlock>
+    </body>
+</page>

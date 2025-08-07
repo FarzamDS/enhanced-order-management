@@ -1,0 +1,30 @@
+<!--
+ * config.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <default> <!-- Configuration section -->
+        <orderupdaterequest>
+            <orderupdate>
+                <enabledisable>1</enabledisable>
+                <csremails><![CDATA[hello@gmail.com]]></csremails>
+                <email_template>orderupdaterequest_orderupdate_email_template</email_template>
+            </orderupdate>
+        </orderupdaterequest>
+        <ordersync>
+            <alert_message>
+                <alert_msg><![CDATA[No order logs available for this order at this moment.]]></alert_msg>
+            </alert_message>
+        </ordersync>
+        <shimssyncorderremove>
+            <general>
+                <email_template>shimssyncorderremove_general_email_template</email_template>
+            </general>
+        </shimssyncorderremove>
+    </default>
+</config>

@@ -1,0 +1,136 @@
+<!--
+ * history.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+?>
+<div id="order_history_block" class="edit-order-comments">
+    <?php // Start PHP code block if ($block->canAddComment()): ?>
+        <div class="order-history-block" id="history_form">
+            <div class="admin__field">
+                <label for="history_status" class="admin__field-label"><?= // Output PHP variable $block->escapeHtml(__('Status')) ?></label>
+                <div class="admin__field-control">
+                    <select name="history[status]" id="history_status" class="admin__control-select">
+                        <?php // Start PHP code block foreach ($block->getStatuses() as $_code => $_label): ?>
+                            <option value="<?= // Output PHP variable $block->escapeHtmlAttr($_code) ?>"
+                                <?php // Start PHP code block if ($_code == $block->getOrder()->getStatus()): ?> selected="selected"
+                                <?php // Start PHP code block endif; ?>>
+                                <?= // Output PHP variable $block->escapeHtml($_label) ?>
+                            </option>
+                        <?php // Start PHP code block endforeach; ?>
+                    </select>
+                </div>
+            </div>
+            <div class="admin__field">
+                <label for="order_erp_number" class="admin__field-label required">
+                    <?= // Output PHP variable $block->escapeHtml(__('SHIMS ID')) ?>
+                </label>
+                <div class="admin__field-control required">
+                    <input 
+                        type="text" 
+                        name="shims_order_erp_number" 
+                        id="order_erp_number" 
+                        class="admin__control-text" 
+                        value="<?= // Output PHP variable $block->escapeHtml($block->getOrder()->getErpOrderNumber()) ?>"
+                    />
+                </div>
+            </div>
+            <div class="admin__field _required">
+                <label for="history_comment" class="admin__field-label">
+                    <span><?= // Output PHP variable $block->escapeHtml(__('Comment')) ?></span>
+                </label>
+                <div class="admin__field-control">
+                    <textarea name="history[comment]"
+                              rows="3"
+                              cols="5"
+                              id="history_comment"
+                              class="admin__control-textarea"></textarea>
+                </div>
+            </div>
+            <div class="admin__field">
+                <div class="order-history-comments-options">
+                    <div class="admin__field admin__field-option">
+                        <?php // Start PHP code block if ($block->canSendCommentEmail()): ?>
+                            <input name="history[is_customer_notified]"
+                                   type="checkbox"
+                                   id="history_notify"
+                                   class="admin__control-checkbox"
+                                   value="1" />
+                            <label class="admin__field-label" for="history_notify">
+                                <?= // Output PHP variable $block->escapeHtml(__('Notify Customer by Email')) ?>
+                            </label>
+                        <?php // Start PHP code block endif; ?>
+                    </div>
+                    <div class="admin__field admin__field-option">
+                        <input name="history[is_visible_on_front]"
+                               type="checkbox"
+                               id="history_visible"
+                               class="admin__control-checkbox"
+                               value="1" />
+                        <label class="admin__field-label" for="history_visible">
+                            <?= // Output PHP variable $block->escapeHtml(__('Visible on Storefront')) ?>
+                        </label>
+                    </div>
+                </div>
+                <div class="order-history-comments-actions">
+                    <?= // Output PHP variable $block->getChildHtml('submit_button') ?>
+                </div>
+            </div>
+        </div>
+    <?php // Start PHP code block endif;?>
+    <ul class="note-list">
+    <?php // Start PHP code block foreach ($block->getOrder()->getStatusHistoryCollection(true) as $_item): ?>
+        <li class="note-list-item">
+            <span class="note-list-date">
+                <?= // Output PHP variable  $block->formatDate($_item->getCreatedAt(), \IntlDateFormatter::MEDIUM) ?>
+            </span>
+            <span class="note-list-time">
+                <?= // Output PHP variable  $block->formatTime($_item->getCreatedAt(), \IntlDateFormatter::MEDIUM) ?>
+            </span>
+            <span class="note-list-status"><?= // Output PHP variable $block->escapeHtml($_item->getStatusLabel()) ?></span>
+            <span class="note-list-customer">
+                <?= // Output PHP variable $block->escapeHtml(__('Customer')) ?>
+                <?php // Start PHP code block if ($block->isCustomerNotificationNotApplicable($_item)): ?>
+                    <span class="note-list-customer-notapplicable">
+                        <?= // Output PHP variable $block->escapeHtml(__('Notification Not Applicable')) ?>
+                    </span>
+                <?php // Start PHP code block elseif ($_item->getIsCustomerNotified()): ?>
+                    <span class="note-list-customer-notified"><?= // Output PHP variable $block->escapeHtml(__('Notified')) ?></span>
+                <?php // Start PHP code block else: ?>
+                    <span class="note-list-customer-not-notified"><?= // Output PHP variable $block->escapeHtml(__('Not Notified')) ?></span>
+                <?php // Start PHP code block endif; ?>
+            </span>
+            <?php // Start PHP code block if ($_item->getComment()): ?>
+                <div class="note-list-comment">
+                    <?= // Output PHP variable $block->escapeHtml($_item->getComment(), ['b', 'br', 'strong', 'i', 'u', 'a']) ?>
+                </div>
+            <?php // Start PHP code block endif; ?>
+        </li>
+    <?php // Start PHP code block endforeach; ?>
+    </ul>
+    <?php // Start PHP code block $scriptString = <<<script
+        require(['prototype'], function(){
+            if($('order_status'))$('order_status').update('{$block->escapeJs($block->getOrder()->getStatusLabel())}');
+        });
+script;
+    ?>
+    <?= // Output PHP variable  $secureRenderer->renderTag('script', [], $scriptString, false) ?>
+</div>
+<style>
+._required>.admin__field-label span:after{
+    color: #e22626;
+    content: '*';
+    display: inline-block;
+    font-size: 1.6rem;
+    font-weight: 500;
+    line-height: 1;
+    margin-left: 10px;
+    margin-top: .2rem;
+    position: absolute;
+    z-index: 1;
+}
+</style>

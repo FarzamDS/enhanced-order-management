@@ -1,0 +1,185 @@
+<!--
+ * info.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+$order = $block->getOrder();
+$orderAdminDate = $block->formatDate(
+    $block->getOrderAdminDate($order->getCreatedAt()),
+    \IntlDateFormatter::MEDIUM,
+    true
+);
+$orderStoreDate = $block->formatDate(
+    $order->getCreatedAt(),
+    \IntlDateFormatter::MEDIUM,
+    true,
+    $block->getTimezoneForStore($order->getStore())
+);
+$customerUrl = $block->getCustomerViewUrl();
+$allowedAddressHtmlTags = ['b', 'br', 'em', 'i', 'li', 'ol', 'p', 'strong', 'sub', 'sup', 'ul'];
+?>
+<section class="admin__page-section order-view-account-information">
+    <div class="admin__page-section-title">
+        <span class="title"><?= // Output PHP variable $block->escapeHtml(__('Order & Account Information')) ?></span>
+    </div>
+    <div class="admin__page-section-content">
+        <div class="admin__page-section-item order-information">
+            <?php // Start PHP code block  ?>
+            <?php // Start PHP code block $confirmationEmailStatusMessage = $order->getEmailSent() ? __('The order confirmation email was sent') : __('The order confirmation email is not sent'); ?>
+            <div class="admin__page-section-item-title">
+                <span class="title">
+                    <?php // Start PHP code block 
+                     if ($order->getErpOrderNumber()){
+                        $erpOrderId = $order->getErpOrderNumber();
+                    } else {
+                        $erpOrderId = $order->getIncrementId();
+                    }
+                    if ($block->getNoUseOrderLink()) : ?>
+                        <?= // Output PHP variable $block->escapeHtml(__('SHIMS Order # %1', $erpOrderId)) ?> (<span><?= // Output PHP variable $block->escapeHtml($confirmationEmailStatusMessage) ?></span>)
+                    <?php // Start PHP code block else : ?>
+                        <a href="<?= // Output PHP variable $block->escapeUrl($block->getViewUrl($order->getId())) ?>"><?= // Output PHP variable $block->escapeHtml(__('SHIMS Order # %1', $erpOrderId)) ?></a>
+                        <span>(<?= // Output PHP variable $block->escapeHtml($confirmationEmailStatusMessage) ?>)</span>
+                    <?php // Start PHP code block endif; ?>
+                </span>
+            </div>
+            <div class="admin__page-section-item-content">
+                <table class="admin__table-secondary order-information-table">
+                <tr>
+                    <th><?= // Output PHP variable $block->escapeHtml(__('Order Date')) ?></th>
+                    <td><?= // Output PHP variable $block->escapeHtml($orderAdminDate) ?></td>
+                </tr>
+                <?php // Start PHP code block if ($orderAdminDate != $orderStoreDate) : ?>
+                    <tr>
+                        <th><?= // Output PHP variable $block->escapeHtml(__('Order Date (%1)', $block->getTimezoneForStore($order->getStore()))) ?></th>
+                        <td><?= // Output PHP variable $block->escapeHtml($orderStoreDate) ?></td>
+                    </tr>
+                <?php // Start PHP code block endif;?>
+                <tr>
+                    <th><?= // Output PHP variable $block->escapeHtml(__('Order Status')) ?></th>
+                    <td><span id="order_status"><?= // Output PHP variable $block->escapeHtml($order->getStatusLabel()) ?></span></td>
+                </tr>
+                <?= // Output PHP variable $block->getChildHtml() ?>
+                <?php // Start PHP code block if ($block->isSingleStoreMode() == false) : ?>
+                    <tr>
+                        <th><?= // Output PHP variable $block->escapeHtml(__('Purchased From')) ?></th>
+                        <td><?= // Output PHP variable $block->escapeHtml($block->getOrderStoreName(), ['br']) ?></td>
+                    </tr>
+                <?php // Start PHP code block endif; ?>
+                <?php // Start PHP code block if ($order->getRelationChildId()) : ?>
+                    <tr>
+                        <th><?= // Output PHP variable $block->escapeHtml(__('Link to the New Order')) ?></th>
+                        <td>
+                            <a href="<?= // Output PHP variable $block->escapeUrl($block->getViewUrl($order->getRelationChildId())) ?>">
+                                <?= // Output PHP variable $block->escapeHtml($order->getRelationChildRealId()) ?>
+                            </a>
+                        </td>
+                    </tr>
+                <?php // Start PHP code block endif; ?>
+                <?php // Start PHP code block if ($order->getRelationParentId()) : ?>
+                    <tr>
+                        <th><?= // Output PHP variable $block->escapeHtml(__('Link to the Previous Order')) ?></th>
+                        <td>
+                            <a href="<?= // Output PHP variable $block->escapeUrl($block->getViewUrl($order->getRelationParentId())) ?>">
+                                <?= // Output PHP variable $block->escapeHtml($order->getRelationParentRealId()) ?>
+                            </a>
+                        </td>
+                    </tr>
+                <?php // Start PHP code block endif; ?>
+                <?php // Start PHP code block if ($order->getRemoteIp() && $block->shouldDisplayCustomerIp()) : ?>
+                    <tr>
+                        <th><?= // Output PHP variable $block->escapeHtml(__('Placed from IP')) ?></th>
+                        <td><?= // Output PHP variable $block->escapeHtml($order->getRemoteIp()); ?><?= // Output PHP variable $order->getXForwardedFor() ? ' (' . $block->escapeHtml($order->getXForwardedFor()) . ')' : ''; ?></td>
+                    </tr>
+                <?php // Start PHP code block endif; ?>
+                <?php // Start PHP code block if ($order->getGlobalCurrencyCode() != $order->getBaseCurrencyCode()) : ?>
+                    <tr>
+                        <th><?= // Output PHP variable $block->escapeHtml(__('%1 / %2 rate:', $order->getGlobalCurrencyCode(), $order->getBaseCurrencyCode())) ?></th>
+                        <td><?= // Output PHP variable $block->escapeHtml($order->getBaseToGlobalRate()) ?></td>
+                    </tr>
+                <?php // Start PHP code block endif; ?>
+                <?php // Start PHP code block if ($order->getBaseCurrencyCode() != $order->getOrderCurrencyCode()) : ?>
+                    <tr>
+                        <th><?= // Output PHP variable $block->escapeHtml(__('%1 / %2 rate:', $order->getOrderCurrencyCode(), $order->getBaseCurrencyCode())) ?></th>
+                        <td><?= // Output PHP variable $block->escapeHtml($order->getBaseToOrderRate()) ?></td>
+                    </tr>
+                <?php // Start PHP code block endif; ?>
+            </table>
+            </div>
+        </div>
+        <div class="admin__page-section-item order-account-information">
+            <?php // Start PHP code block  ?>
+            <div class="admin__page-section-item-title">
+                <span class="title"><?= // Output PHP variable $block->escapeHtml(__('Account Information')) ?></span>
+                <div class="actions">
+                    <?php // Start PHP code block if ($customerUrl) : ?>
+                        <a href="<?= // Output PHP variable  $customerUrl ?>" target="_blank">
+                            <?= // Output PHP variable $block->escapeHtml(__('Edit Customer')) ?>
+                        </a>
+                    <?php // Start PHP code block endif; ?>
+                </div>
+            </div>
+            <div class="admin__page-section-item-content">
+                <table class="admin__table-secondary order-account-information-table">
+                    <tr>
+                        <th><?= // Output PHP variable $block->escapeHtml(__('Customer Name')) ?></th>
+                        <td>
+                            <?php // Start PHP code block if ($customerUrl) : ?>
+                                <a href="<?= // Output PHP variable $block->escapeUrl($customerUrl) ?>" target="_blank">
+                                    <span><?= // Output PHP variable $block->escapeHtml($order->getCustomerName()) ?></span>
+                                </a>
+                            <?php // Start PHP code block else : ?>
+                                <?= // Output PHP variable $block->escapeHtml($order->getCustomerName()) ?>
+                            <?php // Start PHP code block endif; ?>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th><?= // Output PHP variable $block->escapeHtml(__('Email')) ?></th>
+                        <td><a href="mailto:<?= // Output PHP variable $block->escapeHtmlAttr($order->getCustomerEmail()) ?>"><?= // Output PHP variable $block->escapeHtml($order->getCustomerEmail()) ?></a></td>
+                    </tr>
+                    <?php // Start PHP code block if ($groupName = $block->getCustomerGroupName()) : ?>
+                        <tr>
+                            <th><?= // Output PHP variable $block->escapeHtml(__('Customer Group')) ?></th>
+                            <td><?= // Output PHP variable $block->escapeHtml($groupName) ?></td>
+                        </tr>
+                    <?php // Start PHP code block endif; ?>
+                    <?php // Start PHP code block foreach ($block->getCustomerAccountData() as $data) : ?>
+                        <tr>
+                            <th><?= // Output PHP variable $block->escapeHtml($data['label']) ?></th>
+                            <td><?= // Output PHP variable $block->escapeHtml($data['value'], ['br']) ?></td>
+                        </tr>
+                    <?php // Start PHP code block endforeach;?>
+                    <?= // Output PHP variable $block->getChildHtml('extra_customer_info') ?>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="admin__page-section order-addresses">
+    <div class="admin__page-section-title">
+        <span class="title"><?= // Output PHP variable $block->escapeHtml(__('Address Information')) ?></span>
+    </div>
+    <div class="admin__page-section-content">
+        <div class="admin__page-section-item order-billing-address">
+            <?php // Start PHP code block  ?>
+            <div class="admin__page-section-item-title">
+                <span class="title"><?= // Output PHP variable $block->escapeHtml(__('Billing Address')) ?></span>
+                <div class="actions"><?= // Output PHP variable  $block->getAddressEditLink($order->getBillingAddress()); ?></div>
+            </div>
+            <address class="admin__page-section-item-content"><?= // Output PHP variable $block->escapeHtml($block->getFormattedAddress($order->getBillingAddress()), $allowedAddressHtmlTags); ?></address>
+        </div>
+        <?php // Start PHP code block if (!$block->getOrder()->getIsVirtual()) : ?>
+            <div class="admin__page-section-item order-shipping-address">
+                <?php // Start PHP code block  ?>
+                <div class="admin__page-section-item-title">
+                    <span class="title"><?= // Output PHP variable $block->escapeHtml(__('Shipping Address')) ?></span>
+                    <div class="actions"><?= // Output PHP variable  $block->getAddressEditLink($order->getShippingAddress()); ?></div>
+                </div>
+                <address class="admin__page-section-item-content"><?= // Output PHP variable $block->escapeHtml($block->getFormattedAddress($order->getShippingAddress()), $allowedAddressHtmlTags); ?></address>
+            </div>
+        <?php // Start PHP code block endif; ?>
+    </div>
+</section>

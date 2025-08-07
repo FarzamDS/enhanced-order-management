@@ -1,0 +1,107 @@
+<!--
+ * orderupdaterequest.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+    $blockObj = $block->getLayout()->createBlock(\Kensium\Checkout\Block\Order\Info::class);
+	$_outputhelper = $this->helper(\Kensium\SalesOrder\Helper\Data::class);
+	$currentOrder = $blockObj->getOrder();
+	$enableordisable = $_outputhelper->getEnableordisable();
+	$customerData = $_outputhelper->getCustomerData($currentOrder->getCustomerId());
+	$companydata = $_outputhelper->getCustomerCompany($currentOrder->getCustomerId());
+	$companyName = $companydata->getCompanyName();
+	$customeraccountnum = $customerData->getCustomerErpNumber();
+	$customeremail = $customerData->getEmail();
+	$customername = $customerData->getFirstname().' '.$customerData->getLastname();
+?>
+	<?php // Start PHP code block if(($enableordisable == 1) && ($currentOrder->getStatus() != 'closed')) { ?>
+			<div class="order-update-request">
+                <a href="javascript:;" id="order-update-action">
+				    <span>Update or Cancel this Order</span>
+				</a>
+            </div>
+<div id="header-modal" style="display:none;">
+    <div class="contact-us-wrapper fieldset">
+        <div class="field comment">
+            <label class="label" for="comment"><span><?php // Start PHP code block 
+                    echo __('Comment') ?></span></label>
+            <div class="control">
+                <input type="hidden" id="account-number" value="<?php // Start PHP code block echo $customeraccountnum; ?>"/>
+                <input type="hidden" id="account-email" value="<?php // Start PHP code block echo $customeremail; ?>"/>
+                <input type="hidden" id="account-owners-name" value="<?php // Start PHP code block echo $customername; ?>"/>
+                <input type="hidden" id="account-company-name" value="<?php // Start PHP code block echo $companyName; ?>"/>
+                <input type="hidden" id="current-order-id" value="<?php // Start PHP code block echo $currentOrder->getIncrementId(); ?>"/>
+                <textarea name="comment" id="comment" title="<?php // Start PHP code block 
+                echo __('Query') ?>" class="input-text" cols="5" rows="3"></textarea>
+                <div style="display: none" id="empty_question" class="error"
+                     style="color:red"><?php // Start PHP code block 
+                    echo __('Please provide your Comment') ?></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    require(
+        [
+            'jquery',
+            'Magento_Ui/js/modal/modal'
+        ],
+        function (
+            $,
+            modal
+        ) {
+            var options = {
+                type: 'popup',
+                responsive: true,
+                innerScroll: true,
+                title: '<?php // Start PHP code block  echo __("Please detail the changes required on this order. We will review and contact you with response") ?>',
+                closeText: 'Close',
+                buttons: [{
+                    text: $.mage.__('Submit'),
+                    attr: {
+                        'data-action': 'confirm'
+                    },
+                    'class': 'action-primary order-update-request',
+                    click: function (data) {
+                        postdata = {
+                            comment: $('#comment').val(),
+                            accountemail: $('#account-email').val(),
+                            accountnumber: $('#account-number').val(),
+                            accountownersname: $('#account-owners-name').val(),
+                            accountcompanyname: $('#account-company-name').val(),
+                            currentorderid: $('#current-order-id').val()
+                        };
+                        if ($('#comment').val().trim() == '') {
+                            jQuery('#empty_question').show();
+                            return false;
+                        }
+                        $.ajax({
+                            showLoader: true,
+                            url: "<?php // Start PHP code block echo $block->getBaseUrl().'salesorder/order/orderupdaterequest'; ?>",
+                            type: 'POST',
+                            data: postdata,
+                            dataType: 'json',
+                            context: $('body'),
+                            success: function (data) {
+                                console.log('mail sent');
+                            },
+                            error: function (result) {
+                                console.log('no response !');
+                            }
+                        });
+                        this.closeModal();
+                    }
+                }]
+            };
+            var popup = modal(options, $('#header-modal'));
+            $("#order-update-action").on('click', function () {
+                $("#header-modal").modal("openModal");
+            });
+        }
+    );
+</script>
+<?php // Start PHP code block } ?>

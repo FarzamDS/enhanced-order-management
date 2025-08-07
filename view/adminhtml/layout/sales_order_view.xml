@@ -1,0 +1,48 @@
+<!--
+ * sales_order_view.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<page xmlns:xsi="http:
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <link src="DS_OrderManagement::js/syncorder.js"/>
+    </head>
+    <body>
+        <referenceContainer name="order_tab_info">
+            <block class="Magento\Sales\Block\Adminhtml\Order\View\Info" name="order_info" 
+                template="DS_OrderManagement::sales/order/view/info.phtml">
+                <container name="extra_customer_info">
+                    <block class="DS\OrderManagement\Block\Adminhtml\Sales\Order\View\Info\OrderErpInfo"
+                   name="order_erp_info"
+                   template="DS_OrderManagement::sales/order/view/info/order_erp_info.phtml"/>
+                </container>
+            </block>
+        </referenceContainer>
+        <referenceBlock name="order_tab_info">
+            <argument name="method" xsi:type="string">setTemplate">
+                <argument name="template" xsi:type="string">DS_OrderManagement::order/view/tab/info.phtml</argument>
+            </action>
+        </referenceBlock>
+        <referenceBlock name="order_history">
+            <argument name="method" xsi:type="string">setTemplate">
+                <argument name="template" xsi:type="string">DS_OrderManagement::order/view/history.phtml</argument>
+            </action>
+        </referenceBlock>
+        <referenceBlock name="order_items">
+            <argument name="method" xsi:type="string">setTemplate">
+                <argument name="template" xsi:type="string">DS_OrderManagement::order/view/items.phtml</argument>
+            </action>
+        </referenceBlock>
+        <referenceBlock name="order_totals">
+            <argument name="method" xsi:type="string">setTemplate">
+                <argument name="template" xsi:type="string">DS_OrderManagement::order/totals.phtml</argument>
+            </action>
+        </referenceBlock>
+    </body>
+</page>

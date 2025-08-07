@@ -1,0 +1,20 @@
+<!--
+ * sales_order_view_creditmemo_grid.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0" encoding="UTF-8"?>
+<listing xmlns:xsi="http:
+    <columns name="sales_order_creditmemo_columns">
+        <column name="order_increment_id" class="DS\OrderManagement\Ui\Component\Listing\Column\Erpnumber">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">ERP Order Number#</label>
+                <visible>false</visible>
+            </settings>
+        </column>
+    </columns>
+</listing>

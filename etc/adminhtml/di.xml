@@ -1,0 +1,15 @@
+<!--
+ * di.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd"> <!-- Configuration section -->
+    <preference for="Magento\Sales\Model\Order" type="DS\OrderManagement\Model\Order"/>
+    <preference for="Magento\Sales\Block\Adminhtml\Order\View" type="DS\OrderManagement\Block\Adminhtml\Order\View" />
+</config>

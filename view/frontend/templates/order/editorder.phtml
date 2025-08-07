@@ -1,0 +1,31 @@
+<!--
+ * editorder.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+?>
+<?php // Start PHP code block 
+$_orders = $block->getOrder();
+?>
+<div class="page-title-wrapper">
+    <h1 class="page-title">
+        <span class="base"
+            data-ui-id="page-title-wrapper"><?= // Output PHP variable $block->escapeHtml(__('Edit Order #')) ?>
+            <?= // Output PHP variable $block->escapeHtml($_orders->getIncrementId()); ?>
+        </span>
+    </h1>
+</div>
+<div class="order-details-items ordered">
+    <form action="<?= // Output PHP variable $block->editOrderUrl($_orders) ?>" method="post" id="form-validate" enctype="multipart/form-data" autocomplete="off">
+        <div class="field_amount">
+            <textarea name="comment" rows="5" cols="40" placeholder="Input your reason for edit order" required=true></textarea>
+                <button name="edit_order" class="action primary">
+                    <span><?= // Output PHP variable $block->escapeHtml(__('Edit Order')) ?></span>
+                </button>
+            </div>
+    </form>
+</div>

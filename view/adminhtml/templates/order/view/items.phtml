@@ -1,0 +1,123 @@
+<!--
+ * items.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+$_order = $block->getOrder();
+$erpOrderNumber = $_order->getErpOrderNumber();
+if (!empty($erpOrderNumber)) {
+    $_items = $block->getOrderDetailsFromShims($_order);
+} else {
+    $_items = $block->getItemsCollection();
+}
+?>
+<div class="admin__table-wrapper">
+    <?php // Start PHP code block if ($erpOrderNumber) { ?>
+        <table class="data-table admin__table-primary edit-order-table" id="my-orders-table" summary="Items Ordered">
+            <?php // Start PHP code block if (!empty($_items)) { ?>
+                <thead>
+                <tr>
+                    <th class="col name"><?= // Output PHP variable $block->escapeHtml(__('Product Code')) ?></th>
+                    <th class="col name"><?= // Output PHP variable $block->escapeHtml(__('Product Name')) ?></th>
+                    <th class="col sku"><?= // Output PHP variable $block->escapeHtml(__('SKU')) ?></th>
+                    <th class="col price"><?= // Output PHP variable $block->escapeHtml(__('Price')) ?></th>
+                    <th class="col qty"><?= // Output PHP variable $block->escapeHtml(__('Ordered QTY')) ?></th>
+                    <th class="col qty"><?= // Output PHP variable $block->escapeHtml(__('Backorder QTY')) ?></th>
+                    <th class="col qty"><?= // Output PHP variable $block->escapeHtml(__('Total Shipped QTY')) ?></th>
+                    <th class="col subtotal"><?= // Output PHP variable $block->escapeHtml(__('Subtotal')) ?></th>
+                </tr>
+                </thead>
+                <tbody>
+                <?php // Start PHP code block foreach ($_items as $item): ?>
+                    <?php // Start PHP code block
+                    if ($item['sku'] == 'C') {
+                        $orderComment[] = $item['itemname'];
+                        continue;
+                    }
+                    $productUrl = '';
+                    $productUrl = $block->getProductUrl($item['sku']);
+                    ?>
+                    <tr id="order-item-row">
+                        <td class="col-productcode"
+                            data-th="Product Code"><?= // Output PHP variable $block->escapeHtml($item['alt1']); ?></td>
+                        <td class="col name" data-th="Product Name">
+                            <span class="title">
+                                <?php // Start PHP code block if ($productUrl) { ?>
+                                    <a href="<?php // Start PHP code block echo $productUrl; ?>"><?= // Output PHP variable $block->escapeHtml($item['itemname']); ?> </a>
+                                <?php // Start PHP code block } else { ?>
+                                    <?= // Output PHP variable $block->escapeHtml($item['itemname']); ?>
+                                <?php // Start PHP code block } ?>
+                            </span>
+                        </td>
+                        <td class="col-sku" data-th="SKU"><?= // Output PHP variable $block->escapeHtml($item['sku']); ?></td>
+                        <td class="col-price" data-th="Price">
+                            <span class="price-excluding-tax" data-label="Excl. Tax">
+                                <span class="cart-price">
+                                    <span class="price">
+                                        <?= // Output PHP variable $block->getFormattedPrice($block->escapeHtml($item['price'])); ?>
+                                    </span>
+                                </span>
+                            </span>
+                        </td>
+                        <td class="col-quantity" data-th="Ordered QTY">
+                            <?= // Output PHP variable $block->escapeHtml($item['quantity']); ?>
+                        </td>
+                        <td class="col-backorderqty" data-th="Backorder QTY">
+                            <?= // Output PHP variable $item['backorderqty'] != '' ? $block->escapeHtml($item['backorderqty']) : 0; ?>
+                        </td>
+                        <td class="col-shipqty" data-th="Total Shipped QTY">
+                            <?= // Output PHP variable $block->escapeHtml($item['shipqty']); ?>
+                        </td>
+                        <td class="col-subtotal" data-th="Subtotal">
+                            <span class="price-excluding-tax" data-label="Excl. Tax">
+                                <span class="cart-price">
+                                    <span class="price">
+                                        <?= // Output PHP variable $block->getFormattedPrice($block->escapeHtml($item['subtotal'])); ?>
+                                    </span>
+                                </span>
+                            </span>
+                        </td>
+                    </tr>
+                <?php // Start PHP code block endforeach; ?>
+                </tbody>
+            <?php // Start PHP code block } else { ?>
+                <tbody>
+                <tr id="order-item-row"><?= // Output PHP variable __("No order items returned from shims.") ?></tr>
+                </tbody>
+            <?php // Start PHP code block } ?>
+        </table>
+    <?php // Start PHP code block } else { ?>
+        <table class="data-table admin__table-primary edit-order-table">
+            <thead>
+            <tr class="headings">
+                <?php // Start PHP code block $i = 0;
+                $columns = $block->getColumns();
+                $lastItemNumber = count($columns) ?>
+                <?php // Start PHP code block foreach ($columns as $columnName => $columnTitle) : ?>
+                    <?php // Start PHP code block $i++; ?>
+                    <th class="col-<?= // Output PHP variable $block->escapeHtmlAttr($columnName) ?><?= // Output PHP variable 
+                    ($i === $lastItemNumber ? ' last' : '') ?>"><span><?= // Output PHP variable $block->escapeHtml($columnTitle) ?></span>
+                    </th>
+                <?php // Start PHP code block endforeach; ?>
+            </tr>
+            </thead>
+            <?php // Start PHP code block $i = 0;
+            foreach ($_items as $_item) : ?>
+                <?php // Start PHP code block if ($_item->getParentItem()) :
+                    continue;
+                else :
+                    $i++;
+                endif; ?>
+                <tbody class="<?= // Output PHP variable 
+                $i % 2 ? 'even' : 'odd' ?>">
+                <?= // Output PHP variable $block->getItemHtml($_item) ?>
+                <?= // Output PHP variable $block->getItemExtraInfoHtml($_item) ?>
+                </tbody>
+            <?php // Start PHP code block endforeach; ?>
+        </table>
+    <?php // Start PHP code block } ?>
+</div>

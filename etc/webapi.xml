@@ -1,0 +1,23 @@
+<!--
+ * webapi.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<routes xmlns:xsi="http:
+    <route url="/V1/salesorder/updateorderstatus" method="POST">
+        <service class="DS\OrderManagement\Api\OrderUpdateInterface" method="updateorder"/>
+        <resources>
+            <resource ref="Magento_Sales::create" />
+        </resources>
+    </route>
+    <route url="/V1/order/remove" method="POST">
+        <service class="DS\OrderManagement\Api\OrderRemoveInterface" method="remove"/>
+        <resources>
+            <resource ref="admin"/>
+        </resources>
+    </route>
+</routes>

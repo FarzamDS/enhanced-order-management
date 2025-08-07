@@ -1,0 +1,33 @@
+<!--
+ * shims_sync_order_removed.html
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+{{template config_path="design/email/header_template"}}
+<table>
+	<tr>
+		<p>The following Magento order has been removed in SHIMS and the Magento order has been put on hold.</p>
+	</tr>
+	<tr>
+		<p>Please review and update the Magento Order’s SHIMS ID or Cancel the order in Magento.</p>
+	</tr>
+	<tr>
+		<p>SHIMS Order: {{trans "%shims_order_id" shims_order_id=$shims_order_id }}</p>
+	</tr>
+	<tr>
+		<p>SHIMS Customer: {{trans "%shims_customer_id" shims_customer_id=$shims_customer_id }}</p>
+	</tr>
+	<tr>
+		<p>Magento Order: <a href='{{trans "%order_link" order_link=$order_link }}'>#{{trans "%order_id" order_id=$order_id }} on {{trans "%order_date" order_date=$order_date }} at {{trans "%order_time" order_time=$order_time }} </a>{{var $order_link}}</p>
+	</tr>
+	<tr>
+		<p>Magento Customer: <a href='{{trans "%customer_link" customer_link=$customer_link }}'>#{{trans "%customer_id" customer_id=$customer_id }} - {{trans "%customer_name" customer_name=$customer_name }}</a>{{var $customer_link}}</p>
+	</tr>
+	<tr>
+		<p>Magento Company: <a href='{{trans "%company_link" company_link=$company_link }}'>#{{trans "%company_id" company_id=$company_id }} - {{trans "%company_name" company_name=$company_name }}</a>{{var $company_link}}</p>
+	</tr>
+</table>
+{{template config_path="design/email/footer_template"}}

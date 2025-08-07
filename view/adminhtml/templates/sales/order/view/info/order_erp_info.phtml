@@ -1,0 +1,18 @@
+<!--
+ * order_erp_info.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+?>
+<?php // Start PHP code block if ($block->getCompanyErpNumber()) : ?>
+    <tr>
+        <th><?= // Output PHP variable $block->escapeHtml(__('ERP Number')) ?></th>
+        <td>
+            <span><?= // Output PHP variable $block->escapeHtml($block->getCompanyErpNumber()) ?></span>
+        </td>
+    </tr>
+<?php // Start PHP code block endif; ?>

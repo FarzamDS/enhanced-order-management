@@ -1,0 +1,17 @@
+<!--
+ * crontab.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0" ?>
+<config xmlns:xsi="http:
+    <group id="default"> <!-- Configuration section -->
+        <job instance="DS\OrderManagement\Cron\SyncOrders" method="execute" name="order_sync_shims">
+            <config_path> <!-- Configuration section -->ordersync/configurable_cron/frequency</config_path>
+        </job>
+    </group>
+</config>

@@ -1,0 +1,27 @@
+<!--
+ * di.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd"> <!-- Configuration section -->
+    <preference for="\Magento\Sales\Block\Adminhtml\Order\View\Info" type="DS\OrderManagement\Block\Adminhtml\Sales\Order\View\Info"/>
+    <preference for="\Magento\Sales\Block\Order\History" type="DS\OrderManagement\Block\Order\History"/>
+    <preference for="\Magento\Sales\Model\Order\Email\Sender\OrderSender" type="DS\OrderManagement\Model\Order\Email\Sender\OrderSender"/>
+    <type name="Magento\Rma\Model\Config">
+        <plugin name="kensium_salesorder_cancel_email" type="DS\OrderManagement\Model\Plugin\ReturnOrderEmail"
+                sortOrder="10" disabled="false"/>
+    </type>
+    <preference for="\DS\OrderManagement\Api\OrderUpdateInterface" type="DS\OrderManagement\Model\OrderUpdate"/>
+    <type name="Magento\Email\Model\Template">
+        <plugin disabled="false" name="DS_OrderManagement_Plugin_Magento_Email_Model_Template" sortOrder="10" type="DS\OrderManagement\Plugin\EmailTemplate"/>
+    </type>
+    <preference for="DS\OrderManagement\Api\OrderRemoveInterface" type="DS\OrderManagement\Model\OrderRemove"/>
+    <preference for="Magento\Sales\Controller\Adminhtml\Order\AddComment" type="DS\OrderManagement\Controller\Adminhtml\Order\AddComment"/>
+    <preference for="Magento\Sales\Block\Adminhtml\Order\View\Items" type="DS\OrderManagement\Block\Adminhtml\Order\View\Items"/>
+    <preference for="Magento\Sales\Block\Adminhtml\Order\Totals" type="DS\OrderManagement\Block\Adminhtml\Order\Totals"/>
+</config>

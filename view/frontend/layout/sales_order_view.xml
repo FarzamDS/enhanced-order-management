@@ -1,0 +1,21 @@
+<!--
+ * sales_order_view.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<page xmlns:xsi="http:
+    <update handle="customer_account"/>
+    <update handle="sales_order_item_renderers"/>
+    <update handle="sales_order_item_price"/>
+    <update handle="sales_order_info_links"/>
+    <body>
+        <referenceContainer name="page.main.title">
+            <block class="Magento\Sales\Block\Order\View" name="orderupdaterequest" template="DS_OrderManagement::orderupdaterequest.phtml" after="sales.order.info.buttons"/>
+        </referenceContainer>
+    </body>
+</page>

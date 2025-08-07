@@ -1,0 +1,99 @@
+<!--
+ * system.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <system> <!-- Configuration section -->
+        <section id="orderupdaterequest" translate="label" type="text" sortOrder="01" showInDefault="1">
+            <class>separator-top</class>
+            <label>Order Update Request</label>
+            <tab>kensium</tab>
+            <resource>DS_OrderManagement::orderupdaterequest</resource>
+            <group id="orderupdate" translate="label" type="text" sortOrder="3" showInDefault="1">
+                <label>Order Update Request Configuration</label>
+                <field id="enabledisable" translate="label comment" type="select" sortOrder="1" showInDefault="1">
+                    <label>Enable Option</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="csremails" translate="label comment" type="text" sortOrder="2" showInDefault="1">
+                    <label>Send Email To</label>
+                    <validate>required-entry</validate>
+                    <comment><![CDATA[Add Multiple email by comma (,) separated]]></comment>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                    </depends>
+                </field>
+                <field id="email_template" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Email Template</label>
+                    <comment>Email template chosen based on theme fallback when "Default" option is selected.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                    </depends>
+                </field>
+            </group>
+        </section>
+        <section id="approved" translate="label" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>Approved Order Email</label>
+            <tab>kensium</tab>
+            <resource>DS_OrderManagement::approved</resource>
+            <group id="order_approved" translate="label" type="text" sortOrder="13" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Approved Order Email</label>
+                <field id="email_template" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Approved Email Template</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                    <comment>Email template chosen for Approved Order confirmation email.</comment>
+                </field>                
+            </group>
+        </section>
+        <section id="ordersync" translate="label" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>Order ReSync Settings</label>
+            <tab>kensium</tab>            
+            <resource>DS_OrderManagement::ordersync</resource>
+            <group id="configurable_cron" translate="label" type="text" sortOrder="13" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Order Sync</label>
+                <field id="frequency" translate="ordersync" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Order Sync Time</label>
+                    <comment>Time Configuration for Orde Sync to SHIMMs</comment>
+                </field>
+                <field id="resync_times" translate="ordersync" type="text" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Order Sync Count</label>
+                    <comment>No.of time's the Order can try for ReSync</comment>
+                </field>
+            </group>
+            <group id="alert_message" translate="label" type="text" sortOrder="13" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Alert Message for logs History</label>                
+                <field id="alert_msg" translate="ordersync" type="text" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Message for No Order History</label>
+                    <comment>Message will be displayed if there is no order History when we try to view the Logs</comment>
+                </field>
+            </group>
+        </section>
+        <section id="shimssyncorderremove" translate="label" type="text" sortOrder="01" showInDefault="1">
+            <class>separator-top</class>
+            <label>SHIMS Sync Order Removed</label>
+            <tab>kensium</tab>
+            <resource>DS_OrderManagement::shimssyncorderremove</resource>
+            <group id="general" translate="label" type="text" sortOrder="3" showInDefault="1">
+                <label>Settings</label>
+                <field id="shims_sync_order_removed_emails_to" translate="label comment" type="text" sortOrder="2" showInDefault="1">
+                    <label>Shims Sync Order Removed Emails To</label>
+                    <validate>required-entry</validate>
+                    <comment><![CDATA[Add Multiple email by comma (,) separated]]></comment>
+                </field>
+                <field id="email_template" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Shims Sync Order Removed Email Template</label>
+                    <comment>Email template chosen based on theme fallback when "Default" option is selected.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

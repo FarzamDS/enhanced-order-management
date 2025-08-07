@@ -1,0 +1,107 @@
+<!--
+ * history.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+?>
+<?php // Start PHP code block $_orders = $block->getOrders();
+$weSupplyHelper = $this->helper('WeSupply\Toolbox\Helper\Data');
+$generatedOrdersLink = false;
+if($weSupplyHelper->getWeSupplyEnabled() && $weSupplyHelper->getWeSupplyOrderViewEnabled()){
+    $generatedOrdersLink = $weSupplyHelper->getGenerateOrderMap($_orders);
+}
+?>
+<?= // Output PHP variable $block->getChildHtml('info') ?>
+<?php // Start PHP code block if ($_orders && count($_orders)): ?>
+    <div class="table-wrapper orders-history">
+        <table class="data table table-order-items history" id="my-orders-table">
+            <caption class="table-caption"><?= // Output PHP variable  __('Orders') ?></caption>
+            <thead>
+            <tr>
+                <th scope="col" class="col id"><?= // Output PHP variable  __('Order #') ?></th>
+                <th scope="col" class="col date"><?= // Output PHP variable  __('Date') ?></th>
+                <?= // Output PHP variable  $block->getChildHtml('extra.column.header') ?>
+                <th scope="col" class="col shipping"><?= // Output PHP variable  __('Ship To') ?></th>
+                <th scope="col" class="col total"><?= // Output PHP variable  __('Order Total') ?></th>
+                <th scope="col" class="col status"><?= // Output PHP variable  __('Status') ?></th>
+                <th scope="col" class="col actions"><?= // Output PHP variable  __('Action') ?></th>
+            </tr>
+            </thead>
+            <tbody>
+            <?php // Start PHP code block foreach ($_orders as $_order): ?>
+                <tr>
+                    <td data-th="<?= // Output PHP variable $block->escapeHtml(__('Order #')) ?>" class="col id"><?= // Output PHP variable  $_order->getRealOrderId() ?></td>
+                    <td data-th="<?= // Output PHP variable $block->escapeHtml(__('Date')) ?>" class="col date"><?= // Output PHP variable  $block->formatDate($_order->getCreatedAt()) ?></td>
+                    <?php // Start PHP code block $extra = $block->getChildBlock('extra.container'); ?>
+                    <?php // Start PHP code block if ($extra): ?>
+                        <?php // Start PHP code block $extra->setOrder($_order); ?>
+                        <?= // Output PHP variable  $extra->getChildHtml() ?>
+                    <?php // Start PHP code block endif; ?>
+                    <td data-th="<?= // Output PHP variable $block->escapeHtml(__('Ship To')) ?>" class="col shipping"><?= // Output PHP variable $_order->getShippingAddress() ? $block->escapeHtml($_order->getShippingAddress()->getName()) : '&nbsp;' ?></td>
+                    <td data-th="<?= // Output PHP variable $block->escapeHtml(__('Order Total')) ?>" class="col total"><?= // Output PHP variable  $_order->formatPrice($_order->getGrandTotal()) ?></td>
+                    <td data-th="<?= // Output PHP variable $block->escapeHtml(__('Status')) ?>" class="col status"><?= // Output PHP variable  $_order->getStatusLabel() ?></td>
+                    <td data-th="<?= // Output PHP variable $block->escapeHtml(__('Actions')) ?>" class="col actions">
+                        <?php // Start PHP code block if (is_array($generatedOrdersLink) && array_key_exists($_order->getIncrementId(),$generatedOrdersLink)): ?>
+                            <?php // Start PHP code block $printableOptions = $weSupplyHelper->generateAllPrintableOptionsForOrder($_order); ?>
+                            <?php // Start PHP code block if(count($printableOptions) > 0): ?>
+                                <select class="wesupply_options" <?php // Start PHP code block echo count($printableOptions) == 1 ? 'disabled="disabled"' : ''; ?> onchange="javascript:location.href = this.value;">
+                                    <?php // Start PHP code block foreach ($printableOptions as $key => $values): ?>
+                                    <option value="<?= // Output PHP variable  $values['url']; ?>"><?= // Output PHP variable  __($values['label']) ?>
+                                        <?php // Start PHP code block endforeach; ?>
+                                </select>
+                            <?php // Start PHP code block endif; ?>
+                            <?php // Start PHP code block if ($weSupplyHelper->orderViewModalEnabled()): ?>
+                                <?php // Start PHP code block $linkHtml = $this->getLayout()
+                                    ->createBlock('Magento\Framework\View\Element\Template')
+                                    ->setOrderLink($generatedOrdersLink[$_order->getIncrementId()])
+                                    ->setTemplate('WeSupply_Toolbox::embedded/orders/view_order_link.phtml');
+                                ?>
+                                <?php // Start PHP code block echo $linkHtml->toHtml(); ?>
+                            <?php // Start PHP code block else: ?>
+                                <a href="<?= // Output PHP variable  $generatedOrdersLink[$_order->getIncrementId()] ?>" class="action view" target="_blank">
+                                    <span><?= // Output PHP variable  __('View Order') ?></span>
+                                </a>
+                            <?php // Start PHP code block endif; ?>
+                        <?php // Start PHP code block else: ?>
+                            <a href="<?= // Output PHP variable  $block->getViewUrl($_order) ?>" class="action view">
+                                <span><?= // Output PHP variable  __('View Order') ?></span>
+                            </a>
+                        <?php // Start PHP code block endif; ?>
+                        <?php // Start PHP code block if ($this->helper('Magento\Sales\Helper\Reorder')->canReorder($_order->getEntityId())) : ?>
+                            <a href="#" data-post='<?php // Start PHP code block  echo
+                            $this->helper(\Magento\Framework\Data\Helper\PostHelper::class)
+                                ->getPostData($block->getReorderUrl($_order))
+                            ?>' class="action order">
+                                <span><?= // Output PHP variable  __('Reorder') ?></span>
+                            </a>
+                        <?php // Start PHP code block endif ?>
+                        <?php // Start PHP code block if($_order->getStatusLabel() ==  'Complete' ): ?>
+                                <a href="<?= // Output PHP variable  $block->getReturnUrl($_order) ?>" class="action view">
+                                    <span><?= // Output PHP variable  __('Return') ?></span>
+                                </a>
+                            <?php // Start PHP code block endif ?>
+                        <?php // Start PHP code block if($_order->getStatusLabel() ==  'Pending' ): ?>
+                                <a href="<?= // Output PHP variable  $block->cancelOrder($_order) ?>" class="action view">
+                                    <span><?= // Output PHP variable  __('Cancel') ?></span>
+                                </a>
+                                <a href="<?= // Output PHP variable  $block->editOrder($_order) ?>" class="action view">
+                                    <span><?= // Output PHP variable  __('Edit') ?></span>
+                                </a>
+                        <?php // Start PHP code block endif; ?>
+                    </td>
+                </tr>
+            <?php // Start PHP code block endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+    <?php // Start PHP code block if ($block->getPagerHtml()): ?>
+        <div class="order-products-toolbar toolbar bottom"><?= // Output PHP variable $block->getPagerHtml() ?></div>
+    <?php // Start PHP code block endif ?>
+<?php // Start PHP code block else: ?>
+    <div class="message info empty"><span><?= // Output PHP variable  __('You have placed no orders.') ?></span></div>
+<?php // Start PHP code block endif ?>
+<?php // Start PHP code block echo $this->getChildHtml('view_order_modal'); ?>
